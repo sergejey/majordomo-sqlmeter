@@ -30,7 +30,7 @@
      $tm_finish=strtotime($res[$i]['FINISHED']);
      $diff=$tm_finish-$tm_start;
      if ($diff>0) {
-      $res[$i]['QUERIES_TOTAL'].=' ('.round($res[$i]['QUERIES_TOTAL']/$diff).' / sec)';
+      $res[$i]['QUERIES_TOTAL'].=' ('.round($res[$i]['QUERIES_TOTAL']/$diff).' '.$this->t('SQLMETER_PER_SEC', '/ sec').')';
      }
     }
    }

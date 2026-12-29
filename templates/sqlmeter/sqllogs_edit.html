@@ -5,13 +5,13 @@
  <div class="col-md-6"><h2>[#TITLE#]</h2>
  </div>
  <div class="col-md-2">
-  Total queries: <b>[#QUERIES_TOTAL#]</b><br/>
-  Time: <b>[#DIFF#]</b> seconds<br/>
-  Load: <b>[#LOAD#]</b> queries/second
+  <#LANG_SQLMETER_TOTAL_QUERIES#>: <b>[#QUERIES_TOTAL#]</b><br/>
+  <#LANG_SQLMETER_TIME#>: <b>[#DIFF#]</b> <#LANG_SQLMETER_SECONDS#><br/>
+  <#LANG_SQLMETER_LOAD#>: <b>[#LOAD#]</b> <#LANG_SQLMETER_QUERIES_PER_SECOND#>
  </div>
  <div class="col-md-3 text-right">
-  <a href="?view_mode=<#VIEW_MODE#>&id=[#ID#]&mode=download" class="btn btn-default btn-success">Download Raw</a>
-  <a href="?view_mode=<#VIEW_MODE#>&id=[#ID#]&mode=analyze" class="btn btn-default btn-warning">Analyze</a>
+  <a href="?view_mode=<#VIEW_MODE#>&id=[#ID#]&mode=download" class="btn btn-default btn-success"><#LANG_SQLMETER_DOWNLOAD_RAW#></a>
+  <a href="?view_mode=<#VIEW_MODE#>&id=[#ID#]&mode=analyze" class="btn btn-default btn-warning"><#LANG_SQLMETER_ANALYZE#></a>
 
  </div>
 </div>
@@ -20,14 +20,14 @@
 
 [#if QUERIES_TOTAL="0"#]
 <div class="alert alert-warning text-center">
- <b>Click <a href="?view_mode=<#VIEW_MODE#>&id=[#ID#]&mode=analyze">Analyze</a> to process log!</b>
+ <b><#LANG_SQLMETER_CLICK#> <a href="?view_mode=<#VIEW_MODE#>&id=[#ID#]&mode=analyze"><#LANG_SQLMETER_ANALYZE#></a> <#LANG_SQLMETER_TO_PROCESS_LOG#></b>
 </div>
 [#else#]
 <div class="row">
  <div class="col-md-8">
   <form class="form-inline" action="?" method="get">
    <div class="form-group">
-    <input type="text" name="search" value="[#SEARCH#]" placeholder="Text filter" class="form-control">
+    <input type="text" name="search" value="[#SEARCH#]" placeholder="<#LANG_SQLMETER_TEXT_FILTER#>" class="form-control">
    </div>
    <div class="form-group">
     <input type="checkbox" name="types[]" [#if TYPE1!=""#] checked[#endif#] value="1"> SELECT
@@ -36,10 +36,10 @@
     <input type="checkbox" name="types[]" [#if TYPE4!=""#] checked[#endif#] value="4"> INSERT
     <input type="checkbox" name="types[]" [#if TYPE5!=""#] checked[#endif#] value="5"> DELETE
     <input type="checkbox" name="types[]" [#if TYPE6!=""#] checked[#endif#] value="6"> SET
-    <input type="checkbox" name="types[]" [#if TYPE100!=""#] checked[#endif#] value="100"> Other
+    <input type="checkbox" name="types[]" [#if TYPE100!=""#] checked[#endif#] value="100"> <#LANG_SQLMETER_OTHER#>
    </div>
    <div class="form-group">
-    <input type="submit" name="submit" value="Submit" class="btn btn-default btn-primary">
+    <input type="submit" name="submit" value="<#LANG_SUBMIT#>" class="btn btn-default btn-primary">
    </div>
    <input type="hidden" name="view_mode" value="<#VIEW_MODE#>">
    <input type="hidden" name="id" value="<#ID#>">
@@ -51,7 +51,7 @@
   <form class="form" method="get">
    <div class="form-group">
     <select name="compare_id" class="form-control" onchange="this.form.submit();">
-     <option value="0">Compare with:</option>
+     <option value="0"><#LANG_SQLMETER_COMPARE_WITH#></option>
      [#begin OTHERS#]
      <option value="[#ID#]"[#if ID="<#COMPARE_ID#>"#] selected[#endif#]>[#TITLE#]</option>
      [#end OTHERS#]
@@ -87,7 +87,7 @@
    $('#meta'+id).hide();
   } else {
    $('#meta'+id).show();
-   $('#meta'+id).html('<br/>Loading...');
+   $('#meta'+id).html('<br/><#LANG_SQLMETER_LOADING#>');
    var url="?";
    url+='&view_mode=<#VIEW_MODE#>&id=<#ID#>&meta_id='+id+'&compare_id=<#COMPARE_ID#>';
    $.ajax({
@@ -105,8 +105,8 @@
  <thead>
  <tr>
   <th>SQL</th>
-  <th>Queries</th>
-  <th>Load</th>
+  <th><#LANG_SQLMETER_QUERIES#></th>
+  <th><#LANG_SQLMETER_LOAD#></th>
  </tr>
  </thead>
  [#begin METAS#]

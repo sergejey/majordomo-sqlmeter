@@ -23,6 +23,7 @@ $tm_finish=strtotime($rec['FINISHED']);
 $diff=$tm_finish-$tm_start;
 
 $out['DIFF']=$diff;
+$per_sec = $this->t('SQLMETER_PER_SEC', '/ sec');
 
 if ($this->mode=='download') {
 
@@ -84,10 +85,10 @@ if ($run_id) {
             }
             echo '</table>';
         } else {
-            echo '<p>No data</p>';
+            echo '<p>'.$this->t('SQLMETER_NO_DATA', 'No data').'</p>';
         }
     } else {
-        echo "Sorry, run is for SELECT queries only";
+        echo $this->t('SQLMETER_SELECT_ONLY', 'Sorry, run is for SELECT queries only');
     }
     exit;
 }
@@ -106,21 +107,21 @@ if ($meta_id) {
         echo '<tr>';
         echo '<td>'.$queries[$i]['QUERY'].'</td>';
         echo '<td>'.$queries[$i]['TOTAL'].'</td>';
-        echo '<td><a href="#" onclick="return explainQuery('.$queries[$i]['ID'].');">Explain</a></td>';
-        echo '<td><a href="#" onclick="return runQuery('.$queries[$i]['ID'].');">Run</a></td>';
+        echo '<td><a href="#" onclick="return explainQuery('.$queries[$i]['ID'].');">'.$this->t('SQLMETER_EXPLAIN', 'Explain').'</a></td>';
+        echo '<td><a href="#" onclick="return runQuery('.$queries[$i]['ID'].');">'.$this->t('SQLMETER_RUN', 'Run').'</a></td>';
         if ($diff>0) {
             $speed = round($queries[$i]['TOTAL']/$diff,1);
-            $speed_text=$speed.' / sec';
+            $speed_text=$speed.' '.$per_sec;
             if ($meta_query_compared['ID'] && $diff_compared) {
                 $query_compared=SQLSelectOne("SELECT `QUERY`, ID, COUNT(*) as TOTAL FROM sqlqueries WHERE META_ID=".(int)$meta_query_compared['ID']." AND `QUERY`='".DBSafe($queries[$i]['QUERY'])."'");
                 if ($query_compared['ID']) {
                     $speed_compared = round($query_compared['TOTAL']/$diff_compared,1);
                     if ($speed > $speed_compared) {
-                        $speed_text = '<b style="color:red">'.$speed.'</b> / sec &gt; '.$speed_compared.' / sec';
+                        $speed_text = '<b style="color:red">'.$speed.'</b> '.$per_sec.' &gt; '.$speed_compared.' '.$per_sec;
                     } elseif ($speed < $speed_compared) {
-                        $speed_text = '<b style="color:green">'.$speed.'</b> / sec &lt; '.$speed_compared.' / sec';
+                        $speed_text = '<b style="color:green">'.$speed.'</b> '.$per_sec.' &lt; '.$speed_compared.' '.$per_sec;
                     } else {
-                        $speed_text = $speed.' / sec = '.$speed_compared.' / sec';
+                        $speed_text = $speed.' '.$per_sec.' = '.$speed_compared.' '.$per_sec;
                     }
                 }
             }
@@ -191,20 +192,23 @@ $total = count($metas);
 for($i=0;$i<$total;$i++) {
     if ($diff>0) {
         $speed=round($metas[$i]['QUERIES_NUM']/$diff,1);
-        $metas[$i]['SPEED']=$speed.' / sec';
+        $metas[$i]['SPEED']=$speed.' '.$per_sec;
         if ($compare_id && $diff_compared) {
             $meta_compared = SQLSelectOne("SELECT * FROM sqlqueries_meta WHERE LOG_ID=".$compare_id." AND TITLE='".DBSafe($metas[$i]['TITLE'])."'");
             if ($meta_compared['ID']) {
                 $speed_compared=round($meta_compared['QUERIES_NUM']/$diff_compared,1);
                 if ($speed_compared>$speed) {
-                    $metas[$i]['SPEED']='<b style="color:green">'.$speed.'</b> / sec &lt; '.$speed_compared.' / sec';
+                    $metas[$i]['SPEED']='<b style="color:green">'.$speed.'</b> '.$per_sec.' &lt; '.$speed_compared.' '.$per_sec;
                 } elseif ($speed_compared<$speed) {
-                    $metas[$i]['SPEED']='<b style="color:red">'.$speed.'</b> / sec &gt; '.$speed_compared.' / sec';
+                    $metas[$i]['SPEED']='<b style="color:red">'.$speed.'</b> '.$per_sec.' &gt; '.$speed_compared.' '.$per_sec;
                 } else {
-                    $metas[$i]['SPEED']=$speed.' / sec = '.$speed_compared.' / sec';
+                    $metas[$i]['SPEED']=$speed.' '.$per_sec.' = '.$speed_compared.' '.$per_sec;
                 }
             }
         }
+    }
+    if ($metas[$i]['TITLE'] == 'Other') {
+        $metas[$i]['TITLE'] = $this->t('SQLMETER_OTHER', 'Other');
     }
 }
 $out['METAS']=$metas;

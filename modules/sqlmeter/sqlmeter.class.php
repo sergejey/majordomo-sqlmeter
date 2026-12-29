@@ -8,6 +8,7 @@
  */
 //
 //
+include_once(dirname(__FILE__) . '/sqlmeter_text.inc.php');
 class sqlmeter extends module
 {
     /**
@@ -23,6 +24,16 @@ class sqlmeter extends module
         $this->title = "SQLmeter";
         $this->module_category = "<#LANG_SECTION_SYSTEM#>";
         $this->checkInstalled();
+    }
+
+    /**
+     * Localized module text with English fallback.
+     *
+     * @access public
+     */
+    function t($key, $default = '')
+    {
+        return sqlmeter_text($key, $default);
     }
 
     /**
